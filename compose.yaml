@@ -1,0 +1,19 @@
+services:
+  node1:
+    image: montecarlo-mpi:local
+    build: .
+    hostname: node1
+    volumes:
+      - .:/app
+  node2:
+    image: montecarlo-mpi:local
+    build: .
+    hostname: node2
+    volumes:
+      - .:/app
+  node3:
+    image: montecarlo-mpi:local
+    build: .
+    hostname: node3
+    volumes:
+      - .:/app
