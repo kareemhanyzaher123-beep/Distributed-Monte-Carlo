@@ -1,7 +1,10 @@
 """Generate a portable HTML report from measured benchmark CSV, no dependencies."""
-import csv, html, sys
+import argparse, csv, html, sys
 from pathlib import Path
-src=Path(sys.argv[1] if len(sys.argv)>1 else 'results/benchmark.csv')
+parser = argparse.ArgumentParser(description="Generate benchmark HTML report")
+parser.add_argument("csv", nargs="?", default="results/benchmark.csv", help="Path to benchmark CSV")
+args = parser.parse_args()
+src=Path(args.csv)
 rows=list(csv.DictReader(src.open()))
 if not rows: raise SystemExit('No measured data')
 cols=['samples','mode','processes','seconds','speedup','efficiency','pi','integral','pi_error','integral_error','oracle','hosts']

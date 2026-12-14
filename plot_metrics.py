@@ -1,7 +1,10 @@
 """Generate dependency-free SVG plots from measured CSV."""
-import csv, sys, math, html
+import argparse, csv, sys, math, html
 from pathlib import Path
-p=Path(sys.argv[1] if len(sys.argv)>1 else 'results/benchmark.csv'); rows=list(csv.DictReader(p.open()))
+parser = argparse.ArgumentParser(description="Generate benchmark SVG plots")
+parser.add_argument("csv", nargs="?", default="results/benchmark.csv", help="Path to benchmark CSV")
+args = parser.parse_args()
+p=Path(args.csv); rows=list(csv.DictReader(p.open()))
 def chart(name,xlabel,ylabel,series):
     points=[pt for _,pts in series for pt in pts]
     if not points: return

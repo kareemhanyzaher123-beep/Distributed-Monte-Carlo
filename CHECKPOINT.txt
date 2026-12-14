@@ -1,0 +1,20 @@
+افتح Docker Desktop ثم PowerShell داخل المشروع.
+على جهاز جديد فقط:
+docker compose build node1
+
+تشغيل وعرض المشروع:
+docker compose up -d --no-build
+docker compose ps
+docker compose exec node1 mpirun --allow-run-as-root --host node1,node2,node3 -np 3 hostname
+docker compose exec node1 python -m pytest -q
+docker compose exec node1 python sequential.py --samples 10000000 --seed 42
+docker compose exec node1 mpirun --allow-run-as-root --host node1,node2,node3 -np 3 python distributed.py --samples 10000000 --seed 42
+explorer .\results
+
+إعادة القياس فقط لو مطلوب (يحفظ ملف جديد حتى لا يضيع القياس القديم):
+docker compose exec node1 python benchmark.py --samples 1000000 10000000 100000000 --processes 1 2 3 6 --repeats 3 --seed 42 --launcher "mpirun --allow-run-as-root --oversubscribe --host node1,node2,node3" --output results/new_run/benchmark.csv
+docker compose exec node1 python report.py results/new_run/benchmark.csv
+docker compose exec node1 python plot_metrics.py results/new_run/benchmark.csv
+
+إيقاف:
+docker compose stop

@@ -1,0 +1,24 @@
+usage: report.py [-h] [csv]
+
+Generate benchmark HTML report
+
+positional arguments:
+  csv         Path to benchmark CSV
+
+options:
+  -h, --help  show this help message and exit
+usage: plot_metrics.py [-h] [csv]
+
+Generate benchmark SVG plots
+
+positional arguments:
+  csv         Path to benchmark CSV
+
+options:
+  -h, --help  show this help message and exit
+/tmp/mc_patch/input.html
+/tmp/mc_patch/Estimation_error.svg
+total 12
+-rw-r--r-- 1 root root 1829 Dec 13 00:33 Estimation_error.svg
+-rw-r--r-- 1 root root  515 Dec 13 00:33 input.csv
+-rw-r--r-- 1 root root 1956 Dec 13 00:33 input.html
