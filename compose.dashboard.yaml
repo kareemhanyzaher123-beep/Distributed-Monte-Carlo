@@ -1,0 +1,9 @@
+services:
+  node1:
+    image: montecarlo-dashboard:local
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "127.0.0.1:8501:8501"
+    command: ["/bin/sh", "-c", "ssh-keygen -A && /usr/sbin/sshd && exec python -m streamlit run /app/dashboard/app.py --server.address=0.0.0.0 --server.port=8501 --server.headless=true"]
