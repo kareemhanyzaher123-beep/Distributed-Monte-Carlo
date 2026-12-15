@@ -17,3 +17,9 @@ services:
     hostname: node3
     volumes:
       - .:/app
+  node4:
+    image: montecarlo-mpi:local
+    build: .
+    hostname: node4
+    volumes:
+      - .:/app

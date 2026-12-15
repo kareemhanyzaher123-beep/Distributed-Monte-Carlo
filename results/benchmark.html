@@ -1,36 +1,42 @@
 <!doctype html><meta charset="utf-8"><title>Monte Carlo benchmark</title><style>body{font:16px system-ui;margin:32px;color:#172b4d;background:#f8fafc}table{border-collapse:collapse;background:white}td,th{border:1px solid #ddd;padding:8px;text-align:right}h2{margin-top:32px}.bar{background:#2563eb;height:18px;display:inline-block;vertical-align:middle;margin:4px 8px}small{color:#555}</style><h1>Distributed Monte Carlo</h1><p>Measured results only. Pi reference: 3.141592653589793. Integral of x² on [0,1]: 1/3.</p>
 <h2>Execution time — 1,000,000 samples</h2>
-<div>serial / 1 process(es) <span class="bar" style="width:41.17%"></span>0.01846s</div>
-<div>mpi / 1 process(es) <span class="bar" style="width:43.41%"></span>0.01946s</div>
-<div>mpi / 2 process(es) <span class="bar" style="width:51.85%"></span>0.02324s</div>
-<div>mpi / 3 process(es) <span class="bar" style="width:35.31%"></span>0.01583s</div>
-<div>mpi / 6 process(es) <span class="bar" style="width:65.00%"></span>0.02914s</div>
+<div>serial / 1 process(es) <span class="bar" style="width:39.43%"></span>0.02101s</div>
+<div>mpi / 1 process(es) <span class="bar" style="width:43.92%"></span>0.02340s</div>
+<div>mpi / 2 process(es) <span class="bar" style="width:65.00%"></span>0.03464s</div>
+<div>mpi / 3 process(es) <span class="bar" style="width:40.19%"></span>0.02142s</div>
+<div>mpi / 4 process(es) <span class="bar" style="width:42.12%"></span>0.02245s</div>
+<div>mpi / 6 process(es) <span class="bar" style="width:48.65%"></span>0.02592s</div>
 <h2>Execution time — 10,000,000 samples</h2>
-<div>serial / 1 process(es) <span class="bar" style="width:65.00%"></span>0.09169s</div>
-<div>mpi / 1 process(es) <span class="bar" style="width:59.50%"></span>0.08394s</div>
-<div>mpi / 2 process(es) <span class="bar" style="width:36.69%"></span>0.05176s</div>
-<div>mpi / 3 process(es) <span class="bar" style="width:29.74%"></span>0.04196s</div>
-<div>mpi / 6 process(es) <span class="bar" style="width:43.77%"></span>0.06175s</div>
+<div>serial / 1 process(es) <span class="bar" style="width:59.59%"></span>0.09181s</div>
+<div>mpi / 1 process(es) <span class="bar" style="width:65.00%"></span>0.10014s</div>
+<div>mpi / 2 process(es) <span class="bar" style="width:42.42%"></span>0.06535s</div>
+<div>mpi / 3 process(es) <span class="bar" style="width:41.41%"></span>0.06380s</div>
+<div>mpi / 4 process(es) <span class="bar" style="width:39.85%"></span>0.06140s</div>
+<div>mpi / 6 process(es) <span class="bar" style="width:63.95%"></span>0.09853s</div>
 <h2>Execution time — 100,000,000 samples</h2>
-<div>serial / 1 process(es) <span class="bar" style="width:65.00%"></span>0.78684s</div>
-<div>mpi / 1 process(es) <span class="bar" style="width:61.08%"></span>0.73938s</div>
-<div>mpi / 2 process(es) <span class="bar" style="width:34.53%"></span>0.41801s</div>
-<div>mpi / 3 process(es) <span class="bar" style="width:26.41%"></span>0.31972s</div>
-<div>mpi / 6 process(es) <span class="bar" style="width:37.38%"></span>0.45249s</div>
+<div>serial / 1 process(es) <span class="bar" style="width:65.00%"></span>0.89395s</div>
+<div>mpi / 1 process(es) <span class="bar" style="width:61.07%"></span>0.83996s</div>
+<div>mpi / 2 process(es) <span class="bar" style="width:36.47%"></span>0.50157s</div>
+<div>mpi / 3 process(es) <span class="bar" style="width:37.30%"></span>0.51299s</div>
+<div>mpi / 4 process(es) <span class="bar" style="width:53.87%"></span>0.74093s</div>
+<div>mpi / 6 process(es) <span class="bar" style="width:54.30%"></span>0.74675s</div>
 <h2>Measurements and validation</h2><table><tr><th>samples</th><th>mode</th><th>processes</th><th>seconds</th><th>speedup</th><th>efficiency</th><th>pi</th><th>integral</th><th>pi_error</th><th>integral_error</th><th>oracle</th><th>hosts</th></tr>
-<tr><td>1000000</td><td>serial</td><td>1</td><td>0.0184555</td><td>1</td><td>1</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td></td></tr>
-<tr><td>1000000</td><td>mpi</td><td>1</td><td>0.019458</td><td>0.9484788</td><td>0.9484788</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1</td></tr>
-<tr><td>1000000</td><td>mpi</td><td>2</td><td>0.0232441</td><td>0.7939865</td><td>0.3969932</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1;node2</td></tr>
-<tr><td>1000000</td><td>mpi</td><td>3</td><td>0.0158298</td><td>1.165871</td><td>0.3886235</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1;node2;node3</td></tr>
-<tr><td>1000000</td><td>mpi</td><td>6</td><td>0.0291379</td><td>0.6333847</td><td>0.1055641</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1;node2;node3</td></tr>
-<tr><td>10000000</td><td>serial</td><td>1</td><td>0.0916922</td><td>1</td><td>1</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td></td></tr>
-<tr><td>10000000</td><td>mpi</td><td>1</td><td>0.08393941</td><td>1.092362</td><td>1.092362</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1</td></tr>
-<tr><td>10000000</td><td>mpi</td><td>2</td><td>0.05175981</td><td>1.771494</td><td>0.8857471</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1;node2</td></tr>
-<tr><td>10000000</td><td>mpi</td><td>3</td><td>0.04195971</td><td>2.185244</td><td>0.7284147</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1;node2;node3</td></tr>
-<tr><td>10000000</td><td>mpi</td><td>6</td><td>0.06175061</td><td>1.484879</td><td>0.2474799</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1;node2;node3</td></tr>
-<tr><td>100000000</td><td>serial</td><td>1</td><td>0.7868437</td><td>1</td><td>1</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td></td></tr>
-<tr><td>100000000</td><td>mpi</td><td>1</td><td>0.7393842</td><td>1.064188</td><td>1.064188</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1</td></tr>
-<tr><td>100000000</td><td>mpi</td><td>2</td><td>0.4180083</td><td>1.882364</td><td>0.9411819</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1;node2</td></tr>
-<tr><td>100000000</td><td>mpi</td><td>3</td><td>0.3197219</td><td>2.461025</td><td>0.8203418</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1;node2;node3</td></tr>
-<tr><td>100000000</td><td>mpi</td><td>6</td><td>0.4524909</td><td>1.738916</td><td>0.2898194</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1;node2;node3</td></tr>
+<tr><td>1000000</td><td>serial</td><td>1</td><td>0.0210102</td><td>1</td><td>1</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td></td></tr>
+<tr><td>1000000</td><td>mpi</td><td>1</td><td>0.02340459</td><td>0.8976954</td><td>0.8976954</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1</td></tr>
+<tr><td>1000000</td><td>mpi</td><td>2</td><td>0.03463589</td><td>0.6066019</td><td>0.3033009</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1;node2</td></tr>
+<tr><td>1000000</td><td>mpi</td><td>3</td><td>0.02141789</td><td>0.9809646</td><td>0.3269882</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1;node2;node3</td></tr>
+<tr><td>1000000</td><td>mpi</td><td>4</td><td>0.02244659</td><td>0.9360082</td><td>0.234002</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1;node2;node3;node4</td></tr>
+<tr><td>1000000</td><td>mpi</td><td>6</td><td>0.02592319</td><td>0.8104787</td><td>0.1350798</td><td>3.141924</td><td>0.3332946</td><td>0.0003313464</td><td>3.869231e-05</td><td>PASS</td><td>node1;node2;node3;node4</td></tr>
+<tr><td>10000000</td><td>serial</td><td>1</td><td>0.09180508</td><td>1</td><td>1</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td></td></tr>
+<tr><td>10000000</td><td>mpi</td><td>1</td><td>0.100138</td><td>0.9167858</td><td>0.9167858</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1</td></tr>
+<tr><td>10000000</td><td>mpi</td><td>2</td><td>0.0653512</td><td>1.404796</td><td>0.7023978</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1;node2</td></tr>
+<tr><td>10000000</td><td>mpi</td><td>3</td><td>0.0637972</td><td>1.439014</td><td>0.4796714</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1;node2;node3</td></tr>
+<tr><td>10000000</td><td>mpi</td><td>4</td><td>0.0613988</td><td>1.495226</td><td>0.3738065</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1;node2;node3;node4</td></tr>
+<tr><td>10000000</td><td>mpi</td><td>6</td><td>0.0985272</td><td>0.931774</td><td>0.1552957</td><td>3.141407</td><td>0.3333657</td><td>0.0001854536</td><td>3.239935e-05</td><td>PASS</td><td>node1;node2;node3;node4</td></tr>
+<tr><td>100000000</td><td>serial</td><td>1</td><td>0.8939451</td><td>1</td><td>1</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td></td></tr>
+<tr><td>100000000</td><td>mpi</td><td>1</td><td>0.839956</td><td>1.064276</td><td>1.064276</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1</td></tr>
+<tr><td>100000000</td><td>mpi</td><td>2</td><td>0.5015721</td><td>1.782286</td><td>0.8911432</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1;node2</td></tr>
+<tr><td>100000000</td><td>mpi</td><td>3</td><td>0.5129926</td><td>1.742608</td><td>0.5808693</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1;node2;node3</td></tr>
+<tr><td>100000000</td><td>mpi</td><td>4</td><td>0.7409343</td><td>1.206511</td><td>0.3016277</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1;node2;node3;node4</td></tr>
+<tr><td>100000000</td><td>mpi</td><td>6</td><td>0.7467491</td><td>1.197116</td><td>0.1995193</td><td>3.141679</td><td>0.3333389</td><td>8.618641e-05</td><td>5.569055e-06</td><td>PASS</td><td>node1;node2;node3;node4</td></tr>
 </table><p><small>Efficiency is speedup divided by process count. Absolute estimation error is random and need not decrease monotonically.</small></p>
