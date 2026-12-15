@@ -1,5 +1,9 @@
 
 
+https://github.com/user-attachments/assets/1025d597-99c0-4f53-9d86-e8663c752382
+
+
+
 Uploading Distributed-Monte-Carlo-Demo.mp4…
 
 # Distributed Monte Carlo Estimation of π and ∫x² with MPI
