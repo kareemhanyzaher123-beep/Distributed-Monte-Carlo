@@ -1,4 +1,4 @@
-# Distributed Monte Carlo Estimation of π and ∫x² with MPI
+﻿# Distributed Monte Carlo Estimation of π and ∫x² with MPI
 
 **2.46× faster at 10⁸ samples on 3 MPI ranks (4 Docker nodes), with hit counts identical to the serial program for every rank count.**
 
@@ -65,7 +65,7 @@ docker compose exec node1 mpirun --allow-run-as-root --hostfile /app/hosts --map
 docker compose stop
 ```
 
-Full demo commands: [CHECKPOINT.txt](CHECKPOINT.txt). Benchmark: `docker compose exec node1 python benchmark.py --samples 1000000 10000000 100000000 --processes 1 2 3 4 6 --repeats 3 --seed 42`, then `python report.py results/benchmark.csv` and `python plot_metrics.py results/benchmark.csv`.
+Full demo commands: [CHECKPOINT.txt](docs/CHECKPOINT.txt). Benchmark: `docker compose exec node1 python benchmark.py --samples 1000000 10000000 100000000 --processes 1 2 3 4 6 --repeats 3 --seed 42`, then `python report.py results/benchmark.csv` and `python plot_metrics.py results/benchmark.csv`.
 
 ---
 
@@ -100,7 +100,7 @@ Estimated π at 100M samples: 3.14167884 (absolute error 8.6·10⁻⁵). Integra
 ![MPI speedup](results/MPI_speedup.svg)
 ![Estimation error](results/Estimation_error.svg)
 
-Speedup stops growing after 2 to 4 processes. Tests in [DEBUGGING.md](DEBUGGING.md) show that plain Python processes without MPI show the same behaviour on this PC (see section 8).
+Speedup stops growing after 2 to 4 processes. Tests in [DEBUGGING.md](docs/DEBUGGING.md) show that plain Python processes without MPI show the same behaviour on this PC (see section 8).
 
 ---
 
@@ -114,7 +114,7 @@ Speedup stops growing after 2 to 4 processes. Tests in [DEBUGGING.md](DEBUGGING.
 
 ## 8. What We Found
 
-Full evidence and commands in [DEBUGGING.md](DEBUGGING.md).
+Full evidence and commands in [DEBUGGING.md](docs/DEBUGGING.md).
 
 1. **Reporting scripts:** `report.py --help` treated `--help` as a file name. Fixed with `argparse`.
 2. **Integral differs by about 10⁻¹⁶ between rank counts while hits are identical.** Floating-point addition is not associative, so regrouping chunks changes rounding. Measured with `investigate_float.py`. Not a bug.
@@ -127,7 +127,7 @@ Recommended launcher on this cluster: `mpirun --hostfile /app/hosts --map-by nod
 ## 9. Limitations and Next Steps
 
 - All runs are on containers (3 in session A, 4 in sessions B to D) on **one physical PC**. Speedup here comes from that PC's cores, not from separate machines.
-- **Not done yet:** verification on the physical course cluster ([COURSE_CLUSTER.md](COURSE_CLUSTER.md) has the steps).
+- **Not done yet:** verification on the physical course cluster ([COURSE_CLUSTER.md](docs/COURSE_CLUSTER.md) has the steps).
 - `results/benchmark.csv` was measured in session A with `--oversubscribe --host node1,node2,node3`; the investigation used `--hostfile`. Sessions B to D use the hostfile launcher.
 - Next: run on real nodes, and find which machine factor limits scaling beyond 4 processes.
 
@@ -139,4 +139,5 @@ Python 3.11, NumPy 2.2.6, mpi4py 4.1.1, Open MPI (Debian bookworm package), pyte
 
 ## 11. Documentation
 
-[FINAL_REPORT.md](FINAL_REPORT.md) · [DEBUGGING.md](DEBUGGING.md) · [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · [AI_LOG.md](AI_LOG.md) · [COURSE_CLUSTER.md](COURSE_CLUSTER.md) · [HTML report](results/benchmark.html)
+[FINAL_REPORT.md](docs/FINAL_REPORT.md) · [DEBUGGING.md](docs/DEBUGGING.md) · [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · [AI_LOG.md](AI_LOG.md) · [COURSE_CLUSTER.md](docs/COURSE_CLUSTER.md) · [HTML report](results/benchmark.html)
+
