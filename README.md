@@ -1,3 +1,7 @@
+
+
+Uploading Distributed-Monte-Carlo-Demo.mp4…
+
 # Distributed Monte Carlo Estimation of π and ∫x² with MPI
 
 **2.46× faster at 10⁸ samples on 3 MPI ranks (4 Docker nodes), with hit counts identical to the serial program for every rank count.**
