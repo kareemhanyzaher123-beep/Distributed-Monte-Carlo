@@ -1,119 +1,126 @@
-# Distributed Monte Carlo Simulation
+# Distributed Monte Carlo Estimation of π and ∫x² with MPI
 
-## Project Overview
+**2.46× faster at 10⁸ samples on 3 MPI ranks (3 Docker nodes), with hit counts identical to the serial program for every rank count.**
 
-A distributed computing project for estimating Pi and
-numerical integrals using the Monte Carlo method.
+---
 
-The project compares sequential and distributed execution
-using MPI to evaluate correctness and performance.
+## 1. Team
 
-## Technologies
+SCx61 Distributed Computing — Project 6 — Faculty of Computers and Information, Benha University
 
-- Python
-- NumPy
-- MPI (mpi4py)
-- Docker
-- Docker Compose
-- Pytest
+Members: Kareem Hany Zaher, Gouda Ahmed, Hatem Anwar, Ahmed Nashed, Bassam Yasser, Basem Tarek
+(roles and contribution split: see [CONTRIBUTIONS.md](CONTRIBUTIONS.md))
 
-## Features
+---
 
-- Sequential Monte Carlo simulation.
-- Distributed computation using MPI.
-- Three-node local Docker cluster.
-- Deterministic random sample generation.
-- Correctness validation against sequential execution.
-- Performance benchmarking.
-- Automatic HTML reports and SVG charts.
+## 2. Demo
 
-## Performance Results
+- Demo video: *(link to be added)*
+- Run it yourself: [Quick Start](#5-quick-start)
 
-The following results were measured locally using
-100 million samples and three Docker nodes.
+---
 
-| Metric | Result |
-|---|---|
-| Total Samples | 100,000,000 |
-| Docker Nodes | 3 |
-| Sequential Time | 0.78684 s |
-| Distributed Time | 0.31972 s |
-| Speedup | 2.46x |
-| Parallel Efficiency | 82.03% |
-| Estimated Pi | 3.14167884 |
-| Unit Tests | 22/22 Passed |
-| Oracle Validation | PASS |
+## 3. The Problem
 
-## Performance Charts
+Monte Carlo methods estimate quantities that are hard to compute analytically (here π and the integral of x² over [0, 1], whose exact value is 1/3). Small statistical error needs a very large number of independent random samples (N ≥ 10⁸), which is slow on one core. Samples are independent, so the work can be split across MPI processes, as long as no random stream is duplicated and the final answer does not depend on how many processes are used.
 
-### MPI Speedup
+---
 
-![MPI Speedup](results/MPI_speedup.svg)
+## 4. Architecture
 
-### Estimation Error
+```mermaid
+flowchart TD
+  subgraph Docker Host
+    subgraph clusternet
+      R0["node1: rank 0"]
+      R1["node2: rank 1"]
+      R2["node3: rank 2"]
+    end
+  end
+  R1 -->|"MPI reduce (hits, sum x², count)"| R0
+  R2 -->|"MPI reduce (hits, sum x², count)"| R0
+  R0 --> OUT["rank 0: π, integral, timing"]
+```
 
-![Estimation Error](results/Estimation_error.svg)
+- **Chunks:** the samples are split into fixed chunks of 100,000. Chunk `i` uses its own random stream, `SeedSequence([seed, i])`, so the set of samples never depends on the number of processes.
+- **Distribution:** rank `r` of `size` processes handles chunks `r, r + size, r + 2·size, …` (`simulation.py`).
+- **Aggregation:** `MPI reduce` with `SUM` collects hits, the sum of x² and the sample count on rank 0; rank 0 reports π̂ = 4·hits/N and ∫x² ≈ mean(x²).
+- **Serial baseline:** `sequential.py` runs the same kernel on one process. It is the oracle that every MPI result is compared with.
+- **Cluster:** three Debian containers (`node1` to `node3`) with passwordless SSH, defined in `compose.yaml` and `hosts`.
 
-## How to Run
+---
 
-Make sure Docker Desktop is running.
+## 5. Quick Start
 
-### Build and Start
+Docker Desktop must be running.
 
-    docker compose build node1
-    docker compose up -d --no-build
-    docker compose ps
+```
+docker compose build node1
+docker compose up -d --no-build
+docker compose exec node1 python -m pytest -q
+docker compose exec node1 python sequential.py --samples 10000000 --seed 42
+docker compose exec node1 mpirun --allow-run-as-root --hostfile /app/hosts --map-by node --bind-to none -np 3 python distributed.py --samples 10000000 --seed 42
+docker compose stop
+```
 
-### Run Tests
+Full demo commands: [CHECKPOINT.txt](CHECKPOINT.txt). Benchmark: `docker compose exec node1 python benchmark.py --samples 1000000 10000000 100000000 --processes 1 2 3 6 --repeats 3 --seed 42`, then `python report.py results/benchmark.csv` and `python plot_metrics.py results/benchmark.csv`.
 
-    docker compose exec node1 python -m pytest -q
+---
 
-### Sequential Execution
+## 6. Results
 
-    docker compose exec node1 python sequential.py --samples 10000000 --seed 42
+Measured on 100,000,000 samples, seed 42, median of 3 runs, kernel time (excludes process start-up). Machine: Intel Core i5-12400F, 12 logical CPUs visible to Docker, 3 containers on one PC. Source: [results/benchmark.csv](results/benchmark.csv).
 
-### Distributed Execution
+| Mode | Processes | Median time (s) | Speedup | Efficiency | Oracle |
+|---|---:|---:|---:|---:|---|
+| Serial | 1 | 0.7868 | 1.00× | 100% | reference |
+| MPI | 1 | 0.7394 | 1.06× | 106% | PASS |
+| MPI | 2 | 0.4180 | 1.88× | 94.1% | PASS |
+| MPI | 3 | 0.3197 | **2.46×** | 82.0% | PASS |
+| MPI | 6 | 0.4525 | 1.74× | 29.0% | PASS |
 
-    docker compose exec node1 mpirun --allow-run-as-root --host node1,node2,node3 -np 3 python distributed.py --samples 10000000 --seed 42
+Estimated π at 100M samples: 3.14167884 (absolute error 8.6·10⁻⁵). Integral of x²: 0.33333890 (exact 1/3).
 
-### Stop the Cluster
+![MPI speedup](results/MPI_speedup.svg)
+![Estimation error](results/Estimation_error.svg)
 
-    docker compose stop
+Speedup stops growing after 3 to 4 processes. Tests in [DEBUGGING.md](DEBUGGING.md) show this is a limit of the test machine, not of MPI (see section 8).
 
-## Documentation
+---
 
-- [Final Report](FINAL_REPORT.md)
-- [Debugging and Fixes](DEBUGGING.md)
-- [Benchmark Results](results/benchmark.csv)
-- [HTML Report](results/benchmark.html)
-- [Presentation](MonteCarlo_Presentation.pptx)
-- [Checkpoint Commands](CHECKPOINT.txt)
-- [Course Cluster Guide](COURSE_CLUSTER.md)
+## 7. Correctness
 
-## Project Status
+- Hit counts are compared exactly with the serial program; the integral is compared with a 10⁻¹² tolerance.
+- **39 tests:** 22 partition tests (1 to 700,003 samples, 1 to 8 ranks) and 17 end-to-end tests that launch real `mpirun` jobs with 1, 2, 3 and 6 ranks and compare to `sequential.py`. All pass inside the Docker cluster.
+- Every row of the benchmark reports Oracle PASS.
 
-- [x] Sequential implementation
-- [x] Distributed MPI implementation
-- [x] Local Docker cluster
-- [x] Unit testing
-- [x] Correctness validation
-- [x] Performance benchmarking
-- [x] Performance visualization
-- [x] Debugging and fix verification
-- [x] Final report
-- [x] Presentation
-- [ ] Physical course cluster verification
+---
 
-## Limitations
+## 8. What We Found
 
-The distributed experiments were successfully performed
-on three Docker containers running on one physical machine.
+Full evidence and commands in [DEBUGGING.md](DEBUGGING.md).
 
-Execution on the physical university cluster has not
-yet been verified.
+1. **Reporting scripts:** `report.py --help` treated `--help` as a file name. Fixed with `argparse`.
+2. **Integral differs by about 10⁻¹⁶ between rank counts while hits are identical.** Floating-point addition is not associative, so regrouping chunks changes rounding. Measured with `investigate_float.py`. Not a bug.
+3. **Six ranks were slower than three.** Ranks were balanced (slowest/fastest 1.0 to 1.13) and 12 CPUs were available. `--bind-to core` bound ranks from different containers to the same physical core (3 ranks: 0.628 s instead of 0.315 s), and `--oversubscribe` with one slot per node slowed 4 ranks (0.635 s instead of 0.324 s). With the right launcher, plain Python processes **without MPI** show the same curve as MPI (6 processes 0.4882 s, 6 ranks 0.4903 s), so the slowdown beyond 3 to 4 processes comes from the machine. Which hardware or VM factor causes it was not isolated.
 
-## Conclusion
+Recommended launcher on this cluster: `mpirun --hostfile /app/hosts --map-by node --bind-to none`.
 
-The distributed implementation produced matching results
-and achieved a measured speedup of 2.46x using three
-MPI processes in the local test environment.
+---
+
+## 9. Limitations and Next Steps
+
+- All runs are on three containers on **one physical PC**. Speedup here comes from that PC's cores, not from separate machines.
+- **Not done yet:** verification on the physical course cluster ([COURSE_CLUSTER.md](COURSE_CLUSTER.md) has the steps).
+- `results/benchmark.csv` was measured with `--oversubscribe --host node1,node2,node3`; the investigation used `--hostfile`. The 3-rank results agree (0.3197 s and 0.3146 s).
+- Next: run on real nodes, and find which machine factor limits scaling beyond 4 processes.
+
+---
+
+## 10. Tech Stack
+
+Python 3.11, NumPy 2.2.6, mpi4py 4.1.1, Open MPI (Debian bookworm package), pytest 8.4.2, Docker and Docker Compose. A GitHub Actions workflow runs the tests (`.github/workflows/ci.yml`).
+
+## 11. Documentation
+
+[FINAL_REPORT.md](FINAL_REPORT.md) · [DEBUGGING.md](DEBUGGING.md) · [CONTRIBUTIONS.md](CONTRIBUTIONS.md) · [AI_LOG.md](AI_LOG.md) · [COURSE_CLUSTER.md](COURSE_CLUSTER.md) · [HTML report](results/benchmark.html)
