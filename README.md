@@ -1,11 +1,6 @@
-
-
-
-Uploading Distributed-Monte-Carlo-Demo.mp4…
-
 # Distributed Monte Carlo Estimation of π and ∫x² with MPI
 
-**2.46× faster at 10⁸ samples on 3 MPI ranks (4 Docker nodes), with hit counts identical to the serial program for every rank count.**
+**Hit counts identical to the serial program for every rank count and every run. Speedup of about 1.2× to 2.5× at 10⁸ samples on a 4-node Docker cluster, depending on machine load.**
 
 ---
 
@@ -20,8 +15,10 @@ Members: Kareem Hany Zaher, Gouda Ahmed, Hatem Anwar, Ahmed Nashed, Bassam Yasse
 
 ## 2. Demo
 
-- **Demo video (46 s):** [docs/Distributed-Monte-Carlo-Demo.mp4]([docs/Distributed-Monte-Carlo-Demo.mp4](https://github.com/user-attachments/assets/1025d597-99c0-4f53-9d86-e8663c752382)) (open it on GitHub to play it). It shows the 39 tests passing, serial and 4-rank MPI giving identical hit counts, and the 100M-sample benchmark with `oracle: PASS` in every row.
-  This recording was made on a Linux VM with Open MPI 4.1.6 and 2 CPU cores, **not** on the 4-container Docker cluster.
+Demo video (46 s), recorded on a Linux VM with Open MPI 4.1.6 and 2 CPU cores, **not** on the 4-container Docker cluster. It shows the 39 tests passing, serial and 4-rank MPI giving identical hit counts, and the 100M-sample benchmark with `oracle: PASS` in every row.
+
+https://github.com/user-attachments/assets/1025d597-99c0-4f53-9d86-e8663c752382
+
 - Docker cluster recording: *(link to be added)*
 - Run it yourself: [Quick Start](#5-quick-start)
 
@@ -135,7 +132,6 @@ Recommended launcher on this cluster: `mpirun --hostfile /app/hosts --map-by nod
 
 - All runs are on containers (3 in session A, 4 in sessions B to D) on **one physical PC**. Speedup here comes from that PC's cores, not from separate machines.
 - **Not done yet:** verification on the physical course cluster ([COURSE_CLUSTER.md](docs/COURSE_CLUSTER.md) has the steps).
-- `results/benchmark.csv` was measured in session A with `--oversubscribe --host node1,node2,node3`; the investigation used `--hostfile`. Sessions B to D use the hostfile launcher.
 - Next: run on real nodes, and find which machine factor limits scaling beyond 4 processes.
 
 ---
