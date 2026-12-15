@@ -1,8 +1,5 @@
 
 
-https://github.com/user-attachments/assets/1025d597-99c0-4f53-9d86-e8663c752382
-
-
 
 Uploading Distributed-Monte-Carlo-Demo.mp4…
 
@@ -23,7 +20,7 @@ Members: Kareem Hany Zaher, Gouda Ahmed, Hatem Anwar, Ahmed Nashed, Bassam Yasse
 
 ## 2. Demo
 
-- **Demo video (46 s):** [docs/Distributed-Monte-Carlo-Demo.mp4](docs/Distributed-Monte-Carlo-Demo.mp4) (open it on GitHub to play it). It shows the 39 tests passing, serial and 4-rank MPI giving identical hit counts, and the 100M-sample benchmark with `oracle: PASS` in every row.
+- **Demo video (46 s):** [docs/Distributed-Monte-Carlo-Demo.mp4]([docs/Distributed-Monte-Carlo-Demo.mp4](https://github.com/user-attachments/assets/1025d597-99c0-4f53-9d86-e8663c752382)) (open it on GitHub to play it). It shows the 39 tests passing, serial and 4-rank MPI giving identical hit counts, and the 100M-sample benchmark with `oracle: PASS` in every row.
   This recording was made on a Linux VM with Open MPI 4.1.6 and 2 CPU cores, **not** on the 4-container Docker cluster.
 - Docker cluster recording: *(link to be added)*
 - Run it yourself: [Quick Start](#5-quick-start)
